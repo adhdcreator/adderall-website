@@ -1,0 +1,78 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+}
+
+const {
+  title = 'ADDERALL PILLS',
+  subtitle = 'Capsule / Pill / Prompt Supply',
+  tagline = 'Premium Code Boosters',
+} = Astro.props;
+---
+
+<header class="px-3 py-6 border-b-4 border-term-blue bg-term-yellow relative overflow-hidden">
+  <div class="mx-auto max-w-[96rem] border-4 border-term-blue bg-term-white shadow-[10px_10px_0_#0000ff]">
+    <div class="border-b-4 border-term-blue px-3 py-2 bg-term-yellow">
+      <div
+        class="flex items-center justify-between gap-3 text-term-blue text-sm sm:text-lg uppercase tracking-[0.22em] font-bold"
+      >
+        <span>[ Pharmacy Grade Prompt Fuel ]</span>
+        <span class="hidden md:inline">[ Est. 2026 ]</span>
+        <span>[ iqqi.app ]</span>
+      </div>
+    </div>
+
+    <div class="flex justify-center px-3 py-5 sm:px-5">
+      <div class="relative w-full max-w-5xl px-3 sm:px-8">
+        <div class="chaser-lights shadow-[14px_14px_0_#0000ff]">
+          <div class="chaser-inner px-5 py-6 sm:px-10 sm:py-8">
+            <div
+              class="absolute inset-x-4 top-3 h-2 bg-term-white border-2 border-term-blue"
+            ></div>
+            <div
+              class="absolute inset-x-10 bottom-3 h-2 bg-term-white border-2 border-term-blue"
+            ></div>
+            <div
+              class="absolute left-4 top-4 bg-term-white text-term-blue border-2 border-term-blue px-2 py-1 text-sm sm:text-base font-bold rotate-[-4deg] shadow-[4px_4px_0_#0000ff] animate-sign-blink"
+            >
+              RX DISPLAY
+            </div>
+            <div
+              class="absolute right-4 top-4 bg-term-blue text-term-yellow border-2 border-term-blue px-2 py-1 text-sm sm:text-base font-bold rotate-[4deg] shadow-[4px_4px_0_#ffffff] animate-sign-blink"
+              style="animation-delay: 0.5s;"
+            >
+              HOT ITEM
+            </div>
+
+            <div class="relative text-center pt-6 pb-4">
+              <p class="m-0 text-sm sm:text-lg tracking-[0.35em] uppercase font-bold">
+                {subtitle}
+              </p>
+              <a
+                href="/"
+                class="block mt-3 mb-3 text-[clamp(2rem,6vw,5.4rem)] leading-[0.86] uppercase font-bold tracking-[0.16em] animate-flicker text-term-blue drop-shadow-[4px_4px_0_#ffffff] no-underline"
+              >
+                {title}
+              </a>
+              <p
+                class="m-0 inline-block bg-term-blue text-term-white border-2 border-term-blue px-3 py-1 text-base sm:text-xl uppercase tracking-[0.22em] font-bold shadow-[6px_6px_0_#0000ff]"
+              >
+                {tagline}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div
+  class="bg-term-blue text-term-yellow py-2 overflow-hidden whitespace-nowrap text-lg tracking-widest font-bold border-b-4 border-term-red"
+>
+  <div class="ticker-anim">
+    [+] iqqi.app [+] ADDERALL IR (IMMEDIATE RELEASE) ONLINE [+] FRESH PROMPTS DAILY [+] 5 MG–30 MG AISLE [+] ADHERENCE / FLEXIBILITY META-SKILL PACK [+]
+  </div>
+</div>

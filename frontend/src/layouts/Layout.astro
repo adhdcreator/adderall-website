@@ -1,0 +1,164 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const siteOrigin = Astro.site?.origin ?? 'https://iqqi.app';
+const canonicalURL = new URL(Astro.url.pathname, `${siteOrigin}/`).href;
+
+const DEFAULT_TITLE = 'Adderall AI Skills for Claude, Cursor, Codex & Hermes | iqqi.app';
+const DEFAULT_DESCRIPTION =
+  'Adderall AI — a dosage-based meta-skill pack for Claude, Cursor, Codex and Hermes. Dial agent adherence from 5 mg (exploration) to 30 mg (literal) with one command. Install with npx adderall install all on iqqi.app.';
+const DEFAULT_KEYWORDS = [
+  'adderall ai',
+  'adderall claude',
+  'adderall cursor',
+  'adderall codex',
+  'adderall hermes',
+  'adderall openclaw',
+  'adderall skills',
+  'adderall ir',
+  'iqqi app',
+  'iqqi agent',
+  'iqqi skills',
+  'ai agent skills',
+  'claude skills',
+  'cursor skills',
+  'codex skills',
+  'hermes skills',
+  'prompt engineering',
+  'meta skill pack',
+  'agent skill install',
+  'npx adderall',
+];
+
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  keywords = [],
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const finalTitle = title;
+const finalDescription = description;
+const finalKeywords = Array.from(new Set([...DEFAULT_KEYWORDS, ...keywords])).join(', ');
+
+const ogImageRelative = ogImage ?? '/banner.png';
+const ogImageURL = new URL(ogImageRelative, `${siteOrigin}/`).href;
+const ogImageMime = ogImageRelative.endsWith('.svg')
+  ? 'image/svg+xml'
+  : ogImageRelative.endsWith('.jpg') || ogImageRelative.endsWith('.jpeg')
+    ? 'image/jpeg'
+    : 'image/png';
+const ogImageWidth = ogImageRelative === '/banner.png' ? 1247 : undefined;
+const ogImageHeight = ogImageRelative === '/banner.png' ? 531 : undefined;
+
+const baseJsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'iqqi.app',
+    alternateName: ['iqqi agent', 'iqqi skills', 'Adderall AI'],
+    url: `${siteOrigin}/`,
+    logo: `${siteOrigin}/logo.svg`,
+    description:
+      'iqqi.app publishes adderall — an open dosage meta-skill pack for Claude, Cursor, Codex and Hermes AI agents.',
+    sameAs: ['https://github.com/adhdcreator/adderall'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'iqqi.app',
+    url: `${siteOrigin}/`,
+    inLanguage: 'en',
+    publisher: { '@type': 'Organization', name: 'iqqi.app' },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteOrigin}/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+const extraJsonLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allJsonLd = [...baseJsonLd, ...extraJsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0000ff" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://int10h.org/webfonts/classic-console-fonts.css" />
+
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="mask-icon" href="/logo.svg" color="#0000ff" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+
+    <meta name="generator" content={Astro.generator} />
+    <meta name="application-name" content="iqqi.app" />
+    <meta name="apple-mobile-web-app-title" content="iqqi.app" />
+    <meta name="description" content={finalDescription} />
+    <meta name="keywords" content={finalKeywords} />
+    <meta name="author" content="iqqi.app" />
+    <meta name="publisher" content="iqqi.app" />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={finalTitle} />
+    <meta property="og:description" content={finalDescription} />
+    <meta property="og:site_name" content="iqqi.app" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:type" content={ogImageMime} />
+    <meta property="og:image:alt" content="iqqi.app — Adderall AI skills for Claude, Cursor, Codex & Hermes" />
+    {ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+    {ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@iqqiapp" />
+    <meta name="twitter:creator" content="@iqqiapp" />
+    <meta name="twitter:title" content={finalTitle} />
+    <meta name="twitter:description" content={finalDescription} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content="iqqi.app — Adderall AI skills for Claude, Cursor, Codex & Hermes" />
+
+    <title>{finalTitle}</title>
+
+    {allJsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

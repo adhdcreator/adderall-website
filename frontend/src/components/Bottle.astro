@@ -1,0 +1,39 @@
+---
+import { formatMg } from '../lib/skills';
+
+interface Props {
+  mg: number;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { mg, size = 'md' } = Astro.props;
+const mgLabel = formatMg(mg);
+const doseLine = mgLabel.padStart(9, ' ');
+
+const sizeClass =
+  size === 'lg'
+    ? 'text-[11px] sm:text-[18px]'
+    : size === 'sm'
+      ? 'text-[8px] sm:text-[11px]'
+      : 'text-[9px] sm:text-[13px]';
+---
+
+<div class="flex justify-center">
+  <pre class={`font-cp437 ${sizeClass} leading-[1.1] text-center drop-shadow-[2px_2px_0_#000000] m-0`}>
+<span class="text-term-white">      ▄▄▄▄▄▄▄▄▄▄▄</span>
+<span class="text-term-white">    ▄█████████████▄</span>
+<span class="text-term-white">    ███████████████</span>
+<span class="text-term-white">    ███████████████</span>
+<span class="text-term-white">    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀</span>
+<span class="text-[#ff9f1c]">     ▄███████████▄</span>
+<span class="text-[#ff9f1c]">    ███████████████</span>
+<span class="text-[#ff9f1c]">    ███████████████</span>
+<span class="text-[#ff9f1c]">    ███</span><span class="bg-term-white text-term-black font-bold">         </span><span class="text-[#ff9f1c]">███</span>
+<span class="text-[#ff9f1c]">    ███</span><span class="bg-term-white text-term-black font-bold"> RX IR   </span><span class="text-[#ff9f1c]">███</span>
+<span class="text-[#ff9f1c]">    ███</span><span class="bg-term-white text-term-black font-bold">{doseLine}</span><span class="text-[#ff9f1c]">███</span>
+<span class="text-[#ff9f1c]">    ███</span><span class="bg-term-white text-term-black font-bold">         </span><span class="text-[#ff9f1c]">███</span>
+<span class="text-[#ff9f1c]">    ███████████████</span>
+<span class="text-[#ff9f1c]">    ███████████████</span>
+<span class="text-[#ff9f1c]">    ▀█████████████▀</span>
+<span class="text-[#ff9f1c]">      ▀▀▀▀▀▀▀▀▀▀▀</span></pre>
+</div>

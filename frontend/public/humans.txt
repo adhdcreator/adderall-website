@@ -1,0 +1,11 @@
+/* TEAM */
+  Project: iqqi.app — adderall meta-skill pack for AI agents
+  Contact: hello [at] iqqi.app
+  Location: Internet
+
+/* SITE */
+  Last update: 2026
+  Standards: HTML5, CSS3, ES2022
+  Components: Astro, Tailwind CSS, TypeScript
+  Doctype: HTML5
+  Language: English

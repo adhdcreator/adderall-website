@@ -1,0 +1,104 @@
+---
+import type { Skill } from '../lib/skills';
+import { buildSearchBlob } from '../lib/skills';
+import Bottle from './Bottle.astro';
+
+interface Props {
+  skill: Skill;
+  index: number;
+}
+
+const { skill, index } = Astro.props;
+
+const pillBgColors = ['bg-[#ff7eb6]', 'bg-term-yellow', 'bg-[#ff9f1c]', 'bg-term-blue'];
+const pillBgClass = pillBgColors[index % pillBgColors.length];
+
+const searchBlob = buildSearchBlob(skill);
+const href = `/${skill.slug}/`;
+
+const titleHtml = `Adderall IR (<span class="text-term-red font-bold group-hover:!text-term-red">immediate</span> release)`;
+---
+
+<article
+  class="skill-card group border-4 border-term-blue bg-term-white text-term-blue hover:bg-term-blue hover:text-term-white p-4 relative flex flex-col justify-between transition-none flex-[0_1_calc((100%-44px)/3)] max-w-[360px] min-w-[300px] shadow-[8px_8px_0_#0000ff] hover:shadow-[12px_12px_0_#ff0000] hover:-translate-y-1"
+  data-search={searchBlob}
+  data-slug={skill.slug}
+>
+  <div class={`absolute -top-3 -right-3 w-6 h-6 ${pillBgClass} border-4 border-term-blue z-10 group-hover:bg-term-yellow`}></div>
+  <div>
+    <div
+      class="flex justify-between items-start gap-2 border-b-4 border-term-blue pb-2 mb-4 group-hover:border-term-white"
+    >
+      <span
+        class="text-lg font-bold bg-term-blue text-term-white px-2 border-2 border-term-blue group-hover:bg-term-white group-hover:text-term-blue"
+      >
+        {skill.mgLabel}
+      </span>
+      <span
+        class="text-sm uppercase tracking-widest font-bold text-right pt-1 bg-term-yellow text-term-blue px-1 border border-term-blue"
+      >
+        [ {skill.profile} ]
+      </span>
+    </div>
+
+    <a
+      href={href}
+      class="block no-underline text-inherit my-4"
+      aria-label={`Open Adderall ${skill.mgLabel} — ${skill.profile} skill page`}
+    >
+      <Bottle mg={skill.mg} />
+    </a>
+
+    <h2 class="m-0">
+      <a
+        href={href}
+        aria-label={`Adderall ${skill.mgLabel} ${skill.profile} — open skill page`}
+        class="no-underline font-bold text-2xl mb-2 uppercase leading-tight inline-block bg-term-yellow text-term-blue px-2 border-2 border-term-blue group-hover:bg-term-white group-hover:text-term-blue group-hover:border-term-white"
+        set:html={titleHtml}
+      />
+    </h2>
+    <p class="mt-1 mb-0 text-sm font-bold uppercase opacity-80">
+      {skill.name} · {skill.mgLabel}
+    </p>
+
+    <div class="text-base leading-snug mb-2 font-bold opacity-90 mt-2">{skill.description}</div>
+
+    <dl class="grid grid-cols-2 gap-2 mt-3 text-sm font-bold">
+      <div class="border-2 border-term-blue p-1 bg-term-white text-term-blue group-hover:bg-term-blue group-hover:text-term-white group-hover:border-term-white">
+        <dt class="uppercase opacity-70">Adherence</dt>
+        <dd class="text-xl">{skill.adherence.toFixed(2)}</dd>
+      </div>
+      <div class="border-2 border-term-blue p-1 bg-term-white text-term-blue group-hover:bg-term-blue group-hover:text-term-white group-hover:border-term-white">
+        <dt class="uppercase opacity-70">Flexibility</dt>
+        <dd class="text-xl">{skill.flexibility.toFixed(2)}</dd>
+      </div>
+    </dl>
+
+    <div class="mt-4 mb-4 text-center group-hover:text-term-yellow">
+      <div class="barcode text-2xl">||| || ||| | || |</div>
+      <div class="text-xs opacity-80 font-bold mt-1">SKU-{skill.slug.toUpperCase()}</div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <a
+      href={href}
+      class="w-full text-center no-underline border-4 border-term-blue bg-term-white text-term-blue p-2 font-bold uppercase tracking-widest group-hover:bg-term-yellow group-hover:text-term-blue group-hover:border-term-white"
+    >
+      View Skill →
+    </a>
+    <button
+      type="button"
+      class="copy-trigger w-full border-4 border-term-blue bg-term-yellow text-term-blue p-3 font-bold uppercase transition-none cursor-crosshair group-hover:bg-term-white group-hover:text-term-blue group-hover:border-term-white hover:!bg-term-red hover:!text-term-white"
+      data-cmd={skill.invocation}
+      data-install-cmd={skill.installCmd}
+      data-mg={skill.mg}
+      data-name={skill.name}
+    >
+      <span class="copy-label block whitespace-normal">
+        <span class="block text-xl">ADD TO CART</span>
+        <span class="block text-sm opacity-90 mt-1">COPY /{skill.name}</span>
+      </span>
+    </button>
+  </div>
+</article>

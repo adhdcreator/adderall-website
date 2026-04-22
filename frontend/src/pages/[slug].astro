@@ -1,0 +1,362 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Bottle from '../components/Bottle.astro';
+import { allSkills, formatMg } from '../lib/skills';
+import type { Skill } from '../lib/skills';
+import { Content as InstallContent, frontmatter as installFrontmatter } from '../../skills/install/install.md';
+
+export async function getStaticPaths() {
+  return allSkills.map((skill) => ({
+    params: { slug: skill.slug },
+    props: { skill },
+  }));
+}
+
+interface Props {
+  skill: Skill;
+}
+
+const { skill } = Astro.props;
+const SkillContent = skill.Content as any;
+
+const currentIndex = allSkills.findIndex((s) => s.slug === skill.slug);
+const prev = currentIndex > 0 ? allSkills[currentIndex - 1] : allSkills[allSkills.length - 1];
+const next = currentIndex < allSkills.length - 1 ? allSkills[currentIndex + 1] : allSkills[0];
+
+void installFrontmatter;
+
+const siteOrigin = Astro.site?.origin ?? 'https://iqqi.app';
+const productURL = `${siteOrigin}/${skill.slug}/`;
+
+const title = `Adderall ${skill.mgLabel} (${skill.profile}) — Claude · Cursor · Codex · Hermes | iqqi.app`;
+const description =
+  `${skill.name} is the ${skill.profile} dose of the Adderall AI meta-skill pack. Adherence ${skill.adherence.toFixed(2)} / flexibility ${skill.flexibility.toFixed(2)}. Install on Claude, Cursor, Codex and Hermes with npx adderall install all. iqqi.app.`;
+
+const keywords = [
+  `adderall ${skill.mgLabel.replace(' ', '')}`,
+  `adderall ${skill.mgLabel}`,
+  `adderall ${skill.profile}`,
+  `adderall ${skill.slug}`,
+  'adderall ai',
+  'adderall claude',
+  'adderall cursor',
+  'adderall codex',
+  'adderall hermes',
+  'adderall openclaw',
+  'adderall ir',
+  'iqqi app',
+  'iqqi agent',
+  `${skill.name} claude`,
+  `${skill.name} cursor`,
+  `${skill.name} codex`,
+  `${skill.name} hermes`,
+  ...skill.tags.map((t) => t.toLowerCase()),
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': productURL,
+    name: `Adderall ${skill.mgLabel} — ${skill.profile}`,
+    alternateName: [skill.name, `${skill.name} skill`],
+    sku: skill.slug.toUpperCase(),
+    mpn: skill.slug,
+    category: 'AI agent skill',
+    url: productURL,
+    image: `${siteOrigin}/logo.svg`,
+    description,
+    brand: { '@type': 'Brand', name: 'Adderall AI' },
+    manufacturer: { '@type': 'Organization', name: 'iqqi.app', url: `${siteOrigin}/` },
+    isRelatedTo: skill.relatedSkills.map((rel) => ({
+      '@type': 'Product',
+      name: rel,
+      url: `${siteOrigin}/${rel}/`,
+    })),
+    keywords: keywords.join(', '),
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: productURL,
+    },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Adherence', value: skill.adherence.toFixed(2) },
+      { '@type': 'PropertyValue', name: 'Flexibility', value: skill.flexibility.toFixed(2) },
+      { '@type': 'PropertyValue', name: 'Release', value: 'Immediate release (IR)' },
+      { '@type': 'PropertyValue', name: 'Dosage', value: skill.mgLabel },
+      { '@type': 'PropertyValue', name: 'Profile', value: skill.profile },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: skill.name,
+    codeRepository: 'https://github.com/adhdcreator/adderall',
+    programmingLanguage: 'Markdown',
+    runtimePlatform: ['Claude', 'Cursor', 'Codex', 'Hermes'],
+    description,
+    url: productURL,
+    license: 'https://opensource.org/licenses/MIT',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'iqqi.app', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Adderall IR aisle', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 3, name: `${skill.name} (${skill.mgLabel})`, item: productURL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${skill.name} — ${skill.profile} dosage for Claude, Cursor, Codex & Hermes`,
+    inLanguage: 'en',
+    url: productURL,
+    author: { '@type': 'Organization', name: 'iqqi.app' },
+    publisher: { '@type': 'Organization', name: 'iqqi.app', logo: { '@type': 'ImageObject', url: `${siteOrigin}/logo.svg` } },
+    description,
+    proficiencyLevel: 'Expert',
+    mainEntityOfPage: productURL,
+  },
+];
+---
+
+<Layout title={title} description={description} keywords={keywords} ogType="product" jsonLd={jsonLd}>
+  <div class="crt-overlay"></div>
+
+  <SiteHeader title={skill.name.toUpperCase()} subtitle={`RX IR / ${skill.mgLabel.toUpperCase()} / ${skill.profile.toUpperCase()}`} tagline={`Adherence ${skill.adherence.toFixed(2)} · Flexibility ${skill.flexibility.toFixed(2)}`} />
+
+  <nav class="border-b-4 border-term-blue bg-term-yellow px-4 py-2 text-term-blue font-bold uppercase text-sm tracking-widest flex items-center gap-3 flex-wrap">
+    <a href="/" class="underline">← Aisle</a>
+    <span>/</span>
+    <a href="/" class="no-underline">Adderall IR</a>
+    <span>/</span>
+    <span class="bg-term-blue text-term-yellow px-2 border-2 border-term-blue">{skill.mgLabel}</span>
+    <span class="ml-auto flex items-center gap-2">
+      <a href={`/${prev.slug}/`} class="bg-term-white border-2 border-term-blue px-2 py-1 text-term-blue no-underline hover:bg-term-red hover:text-term-white hover:border-term-red">« {prev.mgLabel}</a>
+      <a href={`/${next.slug}/`} class="bg-term-white border-2 border-term-blue px-2 py-1 text-term-blue no-underline hover:bg-term-red hover:text-term-white hover:border-term-red">{next.mgLabel} »</a>
+    </span>
+  </nav>
+
+  <section class="bg-term-white border-b-4 border-term-blue px-4 sm:px-10 py-6">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="m-0 text-2xl sm:text-4xl uppercase font-bold tracking-[0.08em] text-term-blue leading-tight">
+        Adderall <span class="bg-term-yellow px-1">{skill.mgLabel}</span>
+        — <span class="text-term-red">{skill.profile}</span>
+        <span class="block text-base sm:text-xl mt-2 tracking-[0.12em]">
+          for Claude · Cursor · Codex · Hermes
+        </span>
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-bold leading-snug">
+        <strong>{skill.name}</strong> is the
+        <strong>{skill.profile}</strong> dose of the
+        <strong>Adderall AI</strong> meta-skill pack on <strong>iqqi.app</strong>.
+        Adherence <strong>{skill.adherence.toFixed(2)}</strong>, flexibility
+        <strong>{skill.flexibility.toFixed(2)}</strong>. Works with
+        <strong>Adderall Claude</strong>,
+        <strong>Adderall Cursor</strong>,
+        <strong>Adderall Codex</strong> and
+        <strong>Adderall Hermes</strong>.
+      </p>
+    </div>
+  </section>
+
+  <main class="bg-term-white p-6 sm:p-10">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8">
+      <!-- LEFT: hero + spec sheet -->
+      <aside class="space-y-6">
+        <div class="border-4 border-term-blue bg-term-white shadow-[8px_8px_0_#0000ff] p-4 relative">
+          <div class="absolute -top-3 -left-3 bg-term-red text-term-white border-2 border-term-blue px-2 py-1 text-sm font-bold uppercase rotate-[-4deg] shadow-[3px_3px_0_#0000ff]">
+            RX ITEM
+          </div>
+          <div class="absolute -top-3 -right-3 bg-term-yellow text-term-blue border-2 border-term-blue px-2 py-1 text-sm font-bold uppercase rotate-[4deg] shadow-[3px_3px_0_#0000ff]">
+            {skill.mgLabel}
+          </div>
+          <div class="pt-6 pb-2">
+            <Bottle mg={skill.mg} size="lg" />
+          </div>
+          <div class="text-center mt-4 font-bold text-xl uppercase bg-term-yellow text-term-blue border-2 border-term-blue py-1">
+            {skill.name}
+          </div>
+          <div class="barcode text-center text-2xl mt-3">||| || ||| | || |</div>
+          <div class="text-center text-xs font-bold opacity-80">SKU-{skill.slug.toUpperCase()}</div>
+        </div>
+
+        <div class="border-4 border-term-blue bg-term-white p-4 shadow-[6px_6px_0_#ff0000]">
+          <div class="font-bold border-b-4 border-term-blue pb-2 mb-3 uppercase text-lg">Spec Sheet</div>
+          <dl class="grid grid-cols-2 gap-2 text-sm font-bold">
+            <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue">
+              <dt class="uppercase opacity-70">Dosage</dt>
+              <dd class="text-xl">{skill.mgLabel}</dd>
+            </div>
+            <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue">
+              <dt class="uppercase opacity-70">Profile</dt>
+              <dd class="text-xl">{skill.profile}</dd>
+            </div>
+            <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue">
+              <dt class="uppercase opacity-70">Adherence</dt>
+              <dd class="text-xl">{skill.adherence.toFixed(2)}</dd>
+            </div>
+            <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue">
+              <dt class="uppercase opacity-70">Flexibility</dt>
+              <dd class="text-xl">{skill.flexibility.toFixed(2)}</dd>
+            </div>
+            {skill.frontmatter.version && (
+              <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue col-span-2">
+                <dt class="uppercase opacity-70">Version</dt>
+                <dd class="text-xl">{skill.frontmatter.version}</dd>
+              </div>
+            )}
+            {skill.frontmatter.author && (
+              <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue col-span-2">
+                <dt class="uppercase opacity-70">Author</dt>
+                <dd class="text-xl">{skill.frontmatter.author}</dd>
+              </div>
+            )}
+            {skill.frontmatter.license && (
+              <div class="border-2 border-term-blue p-2 bg-term-white text-term-blue col-span-2">
+                <dt class="uppercase opacity-70">License</dt>
+                <dd class="text-xl">{skill.frontmatter.license}</dd>
+              </div>
+            )}
+          </dl>
+
+          {skill.tags.length > 0 && (
+            <div class="mt-4">
+              <div class="uppercase opacity-70 font-bold text-sm mb-2">Hermes Tags</div>
+              <div class="flex flex-wrap gap-1">
+                {skill.tags.map((tag) => (
+                  <span class="bg-term-yellow text-term-blue border-2 border-term-blue px-2 py-0.5 text-xs font-bold uppercase">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {skill.relatedSkills.length > 0 && (
+            <div class="mt-4">
+              <div class="uppercase opacity-70 font-bold text-sm mb-2">Related Dosages</div>
+              <ul class="flex flex-col gap-1">
+                {skill.relatedSkills.map((rel) => (
+                  <li>
+                    <a
+                      href={`/${rel}/`}
+                      class="bg-term-white border-2 border-term-blue px-2 py-1 text-term-blue font-bold no-underline hover:bg-term-blue hover:text-term-white block"
+                    >
+                      /{rel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <!-- RIGHT: commands + skill content + install -->
+      <section class="space-y-6">
+        <div class="border-4 border-term-blue bg-term-white p-4 shadow-[6px_6px_0_#ffff00]">
+          <div class="font-bold uppercase border-b-4 border-term-blue pb-2 mb-3 text-xl">
+            Copy Commands
+          </div>
+
+          <p class="text-base font-bold mb-2">Install every dosage (one-shot):</p>
+          <div class="relative mb-6">
+            <pre class="m-0 bg-term-blue text-term-yellow border-4 border-term-blue p-3 overflow-x-auto text-lg font-bold">{skill.installCmd}</pre>
+            <button
+              type="button"
+              class="copy-trigger absolute top-2 right-2 bg-term-yellow text-term-blue border-2 border-term-blue px-2 py-1 text-xs font-bold uppercase hover:bg-term-red hover:text-term-white hover:border-term-red"
+              data-cmd={skill.installCmd}
+              data-mg={skill.mg}
+              data-name={`Install ${skill.name}`}
+            >
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <p class="text-base font-bold mb-2">Invoke this dosage in chat:</p>
+          <div class="relative mb-6">
+            <pre class="m-0 bg-term-blue text-term-yellow border-4 border-term-blue p-3 overflow-x-auto text-lg font-bold">{skill.invocation}</pre>
+            <button
+              type="button"
+              class="copy-trigger absolute top-2 right-2 bg-term-yellow text-term-blue border-2 border-term-blue px-2 py-1 text-xs font-bold uppercase hover:bg-term-red hover:text-term-white hover:border-term-red"
+              data-cmd={skill.invocation}
+              data-mg={skill.mg}
+              data-name={skill.name}
+            >
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <p class="text-base font-bold mb-2">Inspect the skill file:</p>
+          <div class="relative">
+            <pre class="m-0 bg-term-blue text-term-yellow border-4 border-term-blue p-3 overflow-x-auto text-lg font-bold">npx adderall info {skill.slug}</pre>
+            <button
+              type="button"
+              class="copy-trigger absolute top-2 right-2 bg-term-yellow text-term-blue border-2 border-term-blue px-2 py-1 text-xs font-bold uppercase hover:bg-term-red hover:text-term-white hover:border-term-red"
+              data-cmd={`npx adderall info ${skill.slug}`}
+              data-mg={skill.mg}
+              data-name={`Inspect ${skill.name}`}
+            >
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="border-4 border-term-blue bg-term-white shadow-[8px_8px_0_#0000ff]">
+          <div class="border-b-4 border-term-blue px-4 py-2 bg-term-yellow text-term-blue font-bold uppercase text-xl flex justify-between items-center">
+            <span>SKILL.md — {skill.name}</span>
+            <span class="text-sm">FILE</span>
+          </div>
+          <div class="p-5 sm:p-8 prose-terminal">
+            <SkillContent />
+          </div>
+        </div>
+
+        <div class="border-4 border-term-blue bg-term-white shadow-[8px_8px_0_#ff0000]">
+          <div class="border-b-4 border-term-blue px-4 py-2 bg-term-blue text-term-yellow font-bold uppercase text-xl flex justify-between items-center">
+            <span>Install Guide — All Platforms</span>
+            <span class="text-sm">DOC</span>
+          </div>
+          <div class="p-5 sm:p-8 prose-terminal">
+            <InstallContent />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+          <a
+            href={`/${prev.slug}/`}
+            class="bg-term-yellow text-term-blue border-4 border-term-blue px-4 py-3 font-bold uppercase tracking-widest no-underline hover:bg-term-red hover:text-term-white hover:border-term-red"
+          >
+            « Prev: {prev.mgLabel} ({prev.profile})
+          </a>
+          <a
+            href="/"
+            class="bg-term-white text-term-blue border-4 border-term-blue px-4 py-3 font-bold uppercase tracking-widest no-underline hover:bg-term-blue hover:text-term-white text-center"
+          >
+            ↑ Back to Aisle
+          </a>
+          <a
+            href={`/${next.slug}/`}
+            class="bg-term-yellow text-term-blue border-4 border-term-blue px-4 py-3 font-bold uppercase tracking-widest no-underline hover:bg-term-red hover:text-term-white hover:border-term-red text-right"
+          >
+            Next: {next.mgLabel} ({next.profile}) »
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t-4 border-term-blue bg-term-yellow text-term-blue px-4 py-4 font-bold uppercase text-sm tracking-widest text-center">
+    iqqi.app · Adderall IR · {formatMg(skill.mg)} · {skill.profile}
+  </footer>
+
+  <script>
+    import '../scripts/dispensary.ts';
+  </script>
+</Layout>

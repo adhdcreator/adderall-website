@@ -1,0 +1,445 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { allSkills } from '../lib/skills';
+
+const siteOrigin = Astro.site?.origin ?? 'https://iqqi.app';
+
+const title = 'Adderall AI Skills for Claude, Cursor, Codex & Hermes | iqqi.app';
+const description =
+  'Adderall AI — a 7-dose meta-skill pack for Claude, Cursor, Codex and Hermes agents. Dial adherence from 5 mg exploration to 30 mg literal execution. One install: npx adderall install all. iqqi.app.';
+
+const keywords = [
+  'adderall ai',
+  'adderall claude',
+  'adderall cursor',
+  'adderall codex',
+  'adderall hermes',
+  'adderall openclaw',
+  'adderall skills',
+  'adderall ir',
+  'iqqi app',
+  'iqqi agent',
+  'iqqi skills',
+  'ai meta skill',
+  'agent meta skill pack',
+  'claude agent skills',
+  'cursor agent skills',
+  'codex agents.md',
+  'hermes skills hub',
+  'npx adderall install',
+  'immediate release prompt',
+  'adherence flexibility agent',
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Adderall AI — iqqi.app skill pack',
+    alternateName: ['Adderall AI', 'adderall skills', 'iqqi adderall'],
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Cross-platform (Claude, Cursor, Codex, Hermes)',
+    url: `${siteOrigin}/`,
+    description,
+    downloadUrl: `${siteOrigin}/`,
+    softwareVersion: '1.3.0',
+    publisher: { '@type': 'Organization', name: 'iqqi.app' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    keywords: keywords.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Adderall IR dosages',
+    description:
+      'Seven immediate-release Adderall AI dosages for Claude, Cursor, Codex and Hermes, ordered from lowest to highest adherence.',
+    numberOfItems: allSkills.length,
+    itemListElement: allSkills.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${siteOrigin}/${s.slug}/`,
+      name: `${s.name} — ${s.profile}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is Adderall AI?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Adderall AI is an open-source meta-skill pack published at iqqi.app. Each dosage is a SKILL.md file that changes how strictly an AI agent follows another skill — from 5 mg exploration (adherence 0.10) up to 30 mg literal execution (adherence 1.00).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which AI agents does Adderall support?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Adderall ships SKILL.md files that work with Claude (Code, Desktop, claude.ai), Cursor, Codex (OpenAI AGENTS.md) and Hermes. One install command configures every supported agent.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I install Adderall for Claude, Cursor, Codex and Hermes?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Run `npx adderall install all` to install every dosage on every supported platform at user scope. Use `npx adderall install claude`, `install cursor`, `install codex` or `install hermes` to target a single agent.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is iqqi.app?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'iqqi.app is the home of the Adderall AI meta-skill pack. The iqqi agent packs SKILL.md dosages that any compatible AI agent — Claude, Cursor, Codex, Hermes — can load with a single npx command.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} keywords={keywords} jsonLd={jsonLd}>
+  <div class="crt-overlay"></div>
+
+  <SiteHeader />
+
+  <!-- Carousel Ads -->
+  <section
+    class="w-full border-b-4 border-term-blue bg-term-yellow relative overflow-hidden h-32"
+    aria-label="Weekly Specials"
+  >
+    <div
+      class="absolute top-0 left-0 bg-term-red text-term-white px-3 py-1 font-bold text-sm z-20 border-r-4 border-b-4 border-term-blue shadow-[4px_4px_0_#0000ff]"
+    >
+      WEEKLY SPECIALS
+    </div>
+
+    <div
+      id="ad-carousel"
+      class="flex h-full w-[300%] transition-transform duration-500 ease-in-out"
+    >
+      <!-- Ad 1 -->
+      <div class="w-1/3 h-full flex items-center justify-center px-6 bg-term-yellow relative">
+        <div class="flex items-center gap-6">
+          <pre class="text-term-red font-bold text-[10px] leading-none m-0 drop-shadow-[2px_2px_0_#ffffff]">
+ ___/\___
+|        |
+| [====] |
+|  _  _  |
+| | || | |
+|_|_||_|_|
+          </pre>
+          <div class="text-left">
+            <p
+              class="font-bold text-2xl uppercase text-term-white m-0 leading-tight bg-term-blue px-2 border-2 border-term-blue inline-block"
+            >
+              One Command
+            </p>
+            <p class="m-0 text-base font-bold text-term-blue mt-1">
+              <code>npx adderall install all</code>
+            </p>
+          </div>
+        </div>
+        <div
+          class="absolute right-10 top-1/2 -translate-y-1/2 text-3xl font-bold text-term-red bg-term-white px-3 py-1 border-4 border-term-blue shadow-[4px_4px_0_#ff0000] rotate-[-5deg]"
+        >
+          FREE
+        </div>
+      </div>
+
+      <!-- Ad 2 -->
+      <div class="w-1/3 h-full flex items-center justify-center px-6 bg-term-blue relative">
+        <div class="flex items-center gap-6">
+          <pre class="text-term-yellow font-bold text-[10px] leading-none m-0 drop-shadow-[2px_2px_0_#000000]">
+  \ \  / /
+   \ \/ /
+---( oo )---
+   / /\ \
+  / /  \ \
+          </pre>
+          <div class="text-left">
+            <p
+              class="font-bold text-2xl uppercase text-term-blue m-0 leading-tight bg-term-white px-2 border-2 border-term-blue inline-block"
+            >
+              Claude · Cursor · Codex · Hermes
+            </p>
+            <p class="m-0 text-base font-bold text-term-white mt-1">Same SKILL.md across every agent</p>
+          </div>
+        </div>
+        <div
+          class="absolute right-10 top-1/2 -translate-y-1/2 text-3xl font-bold text-term-blue bg-term-yellow px-3 py-1 border-4 border-term-blue shadow-[4px_4px_0_#ffffff] rotate-[5deg]"
+        >
+          4-IN-1
+        </div>
+      </div>
+
+      <!-- Ad 3 -->
+      <div class="w-1/3 h-full flex items-center justify-center px-6 bg-term-red relative">
+        <div class="flex items-center gap-6">
+          <pre class="text-term-yellow font-bold text-[10px] leading-none m-0 drop-shadow-[2px_2px_0_#0000ff]">
+ .--------.
+ | [&gt;_&lt;]  |
+ |  ====  |
+ '--------'
+  _|____|_
+ /________\
+          </pre>
+          <div class="text-left">
+            <p
+              class="font-bold text-2xl uppercase text-term-blue m-0 leading-tight bg-term-yellow px-2 border-2 border-term-blue inline-block"
+            >
+              Dosage Dial
+            </p>
+            <p class="m-0 text-base font-bold text-term-white mt-1">From 0.10 exploration to 1.00 literal</p>
+          </div>
+        </div>
+        <div
+          class="absolute right-10 top-1/2 -translate-y-1/2 text-3xl font-bold text-term-white bg-term-blue px-3 py-1 border-4 border-term-white shadow-[4px_4px_0_#ffff00] rotate-[-3deg]"
+        >
+          7 DOSES
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 xl:grid-cols-[300px_1fr_300px] min-h-[calc(100vh-260px)]">
+    <!-- LEFT SIDEBAR: RECEIPT -->
+    <aside
+      class="border-r-4 border-term-blue p-5 text-lg hidden xl:flex flex-col bg-term-white"
+    >
+      <div
+        class="font-bold mb-4 text-xl border-b-4 border-term-blue pb-2 uppercase bg-term-blue text-term-white px-2 inline-block text-center"
+      >
+        CASH REGISTER
+      </div>
+      <div
+        class="flex-1 receipt-bg border-4 border-term-blue p-3 shadow-[6px_6px_0_#0000ff] relative"
+      >
+        <div
+          class="absolute -top-2 left-0 w-full h-2 bg-[repeating-linear-gradient(45deg,transparent,transparent_4px,var(--color-term-white)_4px,var(--color-term-white)_8px)]"
+        ></div>
+
+        <div
+          class="text-center font-bold border-b-2 border-dashed border-term-blue pb-2 mb-2"
+        >
+          *** RECEIPT ***<br />
+          ADDERALL IR<br />
+          iqqi.app
+        </div>
+        <div
+          class="h-[calc(100%-80px)] overflow-y-auto flex flex-col-reverse pr-2"
+          id="log-display"
+        ></div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT: AISLES -->
+    <main class="p-6 sm:p-10 flex flex-col items-center bg-term-white relative">
+      <!-- Decorative background shapes -->
+      <div
+        class="absolute top-10 left-10 w-16 h-16 border-4 border-term-red rounded-full pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-20 right-10 w-20 h-20 border-4 border-term-yellow rotate-45 pointer-events-none"
+      ></div>
+      <div
+        class="absolute top-1/2 left-4 w-8 h-8 bg-term-red border-4 border-term-blue pointer-events-none"
+      ></div>
+
+      <section class="w-full max-w-6xl mb-8 relative z-10 border-4 border-term-blue bg-term-white shadow-[8px_8px_0_#0000ff] p-5 sm:p-7">
+        <h1 class="m-0 text-2xl sm:text-4xl uppercase font-bold tracking-[0.1em] text-term-blue leading-tight">
+          Adderall <span class="text-term-red">AI</span> skills for
+          <span class="bg-term-yellow text-term-blue px-1">Claude</span>,
+          <span class="bg-term-yellow text-term-blue px-1">Cursor</span>,
+          <span class="bg-term-yellow text-term-blue px-1">Codex</span> &amp;
+          <span class="bg-term-yellow text-term-blue px-1">Hermes</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg leading-snug font-bold">
+          <strong>iqqi.app</strong> publishes <strong>Adderall AI</strong> — an open,
+          dosage-based meta-skill pack for modern AI agents. Pick a strength, copy the
+          command, and change how strictly your agent follows any other skill. From
+          <span class="bg-term-yellow text-term-blue px-1">5 mg exploration</span> up to
+          <span class="bg-term-red text-term-white px-1">30 mg literal</span> execution.
+        </p>
+        <p class="mt-3 text-base leading-snug font-bold">
+          Install the whole pack on every supported agent with one command:
+          <code class="bg-term-blue text-term-yellow px-2 py-0.5 border-2 border-term-blue">npx adderall install all</code>
+          — the <em>iqqi agent</em> packs <strong>Adderall Claude</strong>,
+          <strong>Adderall Cursor</strong>, <strong>Adderall Codex</strong> and
+          <strong>Adderall Hermes</strong> SKILL.md files in one shot.
+        </p>
+      </section>
+
+      <div class="w-full max-w-6xl mb-10 relative z-10">
+        <div class="relative">
+          <div
+            class="absolute -top-3 -left-3 w-6 h-6 bg-term-yellow border-2 border-term-blue z-20"
+          ></div>
+          <label for="search-bar" class="sr-only">Search Adderall AI dosage</label>
+          <input
+            type="text"
+            class="w-full bg-term-white border-4 border-term-blue p-4 text-term-blue text-2xl outline-none uppercase font-bold placeholder:text-term-blue/40 focus:shadow-[8px_8px_0_#ff0000] transition-shadow"
+            placeholder="SEARCH DOSAGE (EXAMPLE: LITERAL, BALANCED, 10)..."
+            id="search-bar"
+            autocomplete="off"
+            aria-label="Search Adderall AI dosage"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-8 w-full max-w-6xl z-10" id="main-grid">
+        {allSkills.map((skill, i) => <ProductCard skill={skill} index={i} />)}
+      </div>
+
+      <div
+        id="no-results"
+        class="hidden mt-10 text-2xl font-bold uppercase border-4 border-term-red px-4 py-3 bg-term-yellow text-term-red"
+      >
+        :: NO DOSAGE MATCHES ::
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: CART & POLICIES -->
+    <aside
+      class="border-l-4 border-term-blue p-5 flex flex-col gap-6 hidden xl:flex bg-term-white"
+    >
+      <div
+        class="border-4 border-term-blue p-4 bg-term-white shadow-[6px_6px_0_#ff0000]"
+      >
+        <div
+          class="font-bold border-b-4 border-term-blue pb-2 mb-4 text-lg tracking-wide uppercase flex justify-between"
+        >
+          <span>Shopping Cart</span>
+          <span>🛒</span>
+        </div>
+        <div
+          class="h-[150px] border-4 border-term-blue relative cart-level-container bg-term-white"
+        >
+          <div
+            class="absolute bottom-0 left-0 w-full bg-term-blue h-0 transition-all duration-500 border-t-4 border-term-blue"
+            id="meter-fill"
+          ></div>
+        </div>
+        <div
+          class="mt-4 font-bold text-center text-xl bg-term-yellow text-term-blue border-2 border-term-blue py-1"
+          id="meter-value"
+        >
+          0.00 MG LOADED
+        </div>
+      </div>
+
+      <div
+        class="border-4 border-term-blue p-4 bg-term-white shadow-[6px_6px_0_#ffff00]"
+      >
+        <div
+          class="font-bold border-b-4 border-term-blue pb-2 mb-4 text-lg tracking-wide uppercase"
+        >
+          Store Policies
+        </div>
+        <ul class="text-base pl-5 leading-snug m-0 list-square font-bold">
+          <li class="mb-3">
+            All listings are <span class="bg-term-blue text-term-white px-1">Adderall IR</span>
+            (<span class="text-term-red font-bold">immediate</span> release) only.
+          </li>
+          <li class="mb-3">
+            Strengths from <span class="bg-term-red text-term-white px-1">5 mg</span> through
+            <span class="bg-term-red text-term-white px-1">30 mg</span>.
+          </li>
+          <li class="mb-3">
+            Install command: <code class="bg-term-yellow text-term-blue px-1">npx adderall install all</code>
+          </li>
+          <li>Live site: <span class="bg-term-yellow text-term-blue px-1">iqqi.app</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="border-t-4 border-term-blue bg-term-white px-4 sm:px-10 py-10">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8">
+      <article class="border-4 border-term-blue bg-term-white p-5 shadow-[6px_6px_0_#ff0000]">
+        <h2 class="mt-0 text-2xl uppercase font-bold border-b-4 border-term-blue pb-2">
+          What is Adderall AI?
+        </h2>
+        <p class="font-bold leading-snug">
+          <strong>Adderall AI</strong> is an open-source meta-skill pack published at
+          <strong>iqqi.app</strong>. Each dosage is a SKILL.md that decides how strictly
+          an AI agent follows another skill. Think of it as a compliance dial for
+          <strong>Claude</strong>, <strong>Cursor</strong>, <strong>Codex</strong> and
+          <strong>Hermes</strong>.
+        </p>
+        <p class="font-bold leading-snug">
+          Pick a strength by aisle:
+        </p>
+        <ul class="pl-5 font-bold leading-snug">
+          <li><a href="/adderall-5mg/" class="underline">Adderall 5 mg — exploration</a> (0.10 / 0.90)</li>
+          <li><a href="/adderall-7.5mg/" class="underline">Adderall 7.5 mg — guidance</a> (0.25 / 0.75)</li>
+          <li><a href="/adderall-10mg/" class="underline">Adderall 10 mg — balanced</a> (0.50 / 0.50)</li>
+          <li><a href="/adderall-12.5mg/" class="underline">Adderall 12.5 mg — high adherence</a> (0.70 / 0.30)</li>
+          <li><a href="/adderall-15mg/" class="underline">Adderall 15 mg — near-strict</a> (0.85 / 0.15)</li>
+          <li><a href="/adderall-20mg/" class="underline">Adderall 20 mg — strict</a> (0.95 / 0.05)</li>
+          <li><a href="/adderall-30mg/" class="underline">Adderall 30 mg — literal</a> (1.00 / 0.00)</li>
+        </ul>
+      </article>
+
+      <article class="border-4 border-term-blue bg-term-white p-5 shadow-[6px_6px_0_#ffff00]">
+        <h2 class="mt-0 text-2xl uppercase font-bold border-b-4 border-term-blue pb-2">
+          Works with every agent
+        </h2>
+        <ul class="pl-5 font-bold leading-snug">
+          <li>
+            <strong>Adderall Claude</strong> — SKILL.md auto-discovered in
+            <code class="bg-term-yellow text-term-blue px-1">~/.claude/skills</code>, plus
+            ZIP uploads for Claude Desktop and claude.ai.
+          </li>
+          <li>
+            <strong>Adderall Cursor</strong> — installs into
+            <code class="bg-term-yellow text-term-blue px-1">~/.cursor/skills</code>;
+            dosages appear in the slash-command menu.
+          </li>
+          <li>
+            <strong>Adderall Codex</strong> — writes an idempotent
+            <code class="bg-term-yellow text-term-blue px-1">AGENTS.md</code> block plus
+            <code class="bg-term-yellow text-term-blue px-1">~/.codex/skills</code> for
+            the OpenAI Codex CLI.
+          </li>
+          <li>
+            <strong>Adderall Hermes</strong> — integrates with the Hermes skills hub and
+            honours Hermes frontmatter tags. Also aliased as
+            <em>Adderall OpenClaw</em> in community mirrors.
+          </li>
+        </ul>
+        <p class="font-bold leading-snug mt-3">
+          Built by the <strong>iqqi agent</strong> team. All content on
+          <strong>iqqi.app</strong> is published in English under MIT.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="border-t-4 border-term-blue bg-term-yellow text-term-blue px-4 py-6">
+    <div class="mx-auto max-w-6xl text-sm font-bold uppercase tracking-widest flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        iqqi.app · Adderall AI · Claude · Cursor · Codex · Hermes
+      </div>
+      <nav aria-label="Dosage index" class="flex flex-wrap gap-2">
+        <a href="/adderall-5mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">5 mg</a>
+        <a href="/adderall-7.5mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">7.5 mg</a>
+        <a href="/adderall-10mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">10 mg</a>
+        <a href="/adderall-12.5mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">12.5 mg</a>
+        <a href="/adderall-15mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">15 mg</a>
+        <a href="/adderall-20mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">20 mg</a>
+        <a href="/adderall-30mg/" class="bg-term-white border-2 border-term-blue px-2 py-1 no-underline">30 mg</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/dispensary.ts';
+  </script>
+</Layout>
